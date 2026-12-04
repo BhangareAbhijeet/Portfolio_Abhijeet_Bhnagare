@@ -328,10 +328,6 @@ function Home() {
                 alt="Abhijeet Bhangare"
                 fetchPriority="high"
               />
-              <div className="portrait-caption">
-                <span>AB</span>
-                <span>ENGINEERING WITH INTENT</span>
-              </div>
             </div>
             <div className="hero-index">
               <span>01</span>
