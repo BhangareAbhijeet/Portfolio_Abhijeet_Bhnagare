@@ -284,7 +284,7 @@ function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  BHANGARE<span className="hero-period">.</span>
+                  BHANGARE
                 </Motion.span>
               </span>
             </h1>
@@ -407,9 +407,9 @@ function Home() {
               eyebrow="A LITTLE ABOUT ME"
               title={
                 <>
-                  Practical engineering.
+                  Practical engineering
                   <br />
-                  <span className="text-accent">Thoughtful by nature.</span>
+                  <span className="text-accent">Thoughtful by nature</span>
                 </>
               }
             />
@@ -463,7 +463,7 @@ function Home() {
             eyebrow="MY TOOLKIT"
             title={
               <>
-                Tools for <span className="text-accent">the whole stack.</span>
+                Tools for <span className="text-accent">the whole stack</span>
               </>
             }
             description="A practical set of technologies for building reliable, end-to-end applications."
@@ -498,7 +498,7 @@ function Home() {
           eyebrow="WHERE I’VE BEEN LEARNING"
           title={
             <>
-              Experience<span className="text-accent"> & growth.</span>
+              Experience<span className="text-accent"> & growth</span>
             </>
           }
           description="Hands-on work across frontend, backend, and the space between."
@@ -533,9 +533,9 @@ function Home() {
             eyebrow="SELECTED WORK"
             title={
               <>
-                Built to solve.
+                Built to solve
                 <br />
-                <span className="text-accent">Made to last.</span>
+                <span className="text-accent">Made to last</span>
               </>
             }
             description="A few projects that reflect how I think about application architecture, security, and reliable systems."
@@ -565,7 +565,7 @@ function Home() {
             eyebrow="FOUNDATIONS"
             title={
               <>
-                Education<span className="text-accent">.</span>
+                Education
               </>
             }
             description="The academic foundation behind my engineering practice."
@@ -593,7 +593,7 @@ function Home() {
             <h2>
               Let’s make
               <br />
-              something <span>matter.</span>
+              something <span>matter</span>
             </h2>
             <a
               className="button button-light"

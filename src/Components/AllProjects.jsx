@@ -47,7 +47,7 @@ function AllProjects() {
       <header className="section-heading">
         <p className="eyebrow">SELECTED WORK</p>
         <h1>
-          Projects<span className="text-accent">.</span>
+          Projects
         </h1>
         <p className="section-description">
           A closer look at the applications and engineering problems I’ve been
@@ -59,7 +59,7 @@ function AllProjects() {
         <header className="section-heading more-projects-heading">
           <p className="eyebrow">MORE PROJECTS</p>
           <h2 id="more-projects-heading">
-            Earlier work<span className="text-accent">.</span>
+            Earlier work
           </h2>
         </header>
         <ProjectGrid items={moreProjects} />
