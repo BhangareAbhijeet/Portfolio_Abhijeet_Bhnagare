@@ -20,6 +20,15 @@ function Navbar() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    const initialHash = window.location.hash;
+    if (initialHash) {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(initialHash.slice(1))
+          ?.scrollIntoView({ block: "start" });
+      });
+    }
+
     const sections = links
       .map(({ href }) => document.querySelector(href))
       .filter(Boolean);
