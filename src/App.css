@@ -1514,6 +1514,44 @@ img {
   }
 }
 
+@media (min-width: 761px) and (max-height: 700px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 86px;
+    padding-bottom: 60px;
+  }
+
+  .hero-copy {
+    padding-block: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 6.2vw, 86px);
+  }
+
+  .hero-statement {
+    margin-top: 20px;
+  }
+
+  .hero-actions,
+  .hero-socials {
+    margin-top: 22px;
+  }
+
+  .hero-art {
+    min-height: clamp(320px, 64svh, 390px);
+  }
+
+  .portrait-frame {
+    width: min(270px, 75%);
+    transform: none;
+  }
+
+  .scroll-cue {
+    bottom: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
