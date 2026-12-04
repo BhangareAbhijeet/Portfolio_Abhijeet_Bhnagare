@@ -237,15 +237,6 @@ function Home() {
         />
         <div className="hero-grid">
           <div className="hero-copy">
-            <Motion.p
-              className="eyebrow hero-eyebrow"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="availability-dot" />
-              JAVA FULL STACK DEVELOPER
-            </Motion.p>
             <h1>
               <span className="hero-line">
                 <Motion.span
@@ -342,22 +333,6 @@ function Home() {
                 <span>ENGINEERING WITH INTENT</span>
               </div>
             </div>
-            <Motion.div
-              className="floating-chip floating-chip-java"
-              animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <span className="chip-symbol">J</span>
-              Java · Spring Boot
-            </Motion.div>
-            <Motion.div
-              className="floating-chip floating-chip-api"
-              animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <span className="chip-status" />
-              REST APIs · JWT
-            </Motion.div>
             <div className="hero-index">
               <span>01</span>
               <span>BUILDING WITH PURPOSE</span>
