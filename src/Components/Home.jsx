@@ -211,6 +211,34 @@ function Home() {
   const pointerY = useMotionValue(0);
   const glowX = useSpring(pointerX, { stiffness: 60, damping: 20 });
   const glowY = useSpring(pointerY, { stiffness: 60, damping: 20 });
+  const portraitPointerX = useMotionValue(0);
+  const portraitPointerY = useMotionValue(0);
+  const portraitRotateX = useSpring(portraitPointerY, {
+    stiffness: 120,
+    damping: 22,
+  });
+  const portraitRotateY = useSpring(portraitPointerX, {
+    stiffness: 120,
+    damping: 22,
+  });
+  const portraitScale = useSpring(1, { stiffness: 120, damping: 22 });
+
+  const tiltPortrait = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pointerX = (event.clientX - bounds.left) / bounds.width;
+    const pointerY = (event.clientY - bounds.top) / bounds.height;
+
+    portraitPointerX.set((pointerY - 0.5) * -6);
+    portraitPointerY.set((pointerX - 0.5) * 6);
+    portraitScale.set(1.025);
+  };
+
+  const resetPortraitTilt = () => {
+    portraitPointerX.set(0);
+    portraitPointerY.set(0);
+    portraitScale.set(1);
+  };
 
   const moveGlow = (event) => {
     if (reduceMotion || event.pointerType !== "mouse") return;
@@ -315,14 +343,25 @@ function Home() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="portrait-frame">
-              <img
-                className="portrait"
-                src={profileImage}
-                alt="Abhijeet Bhangare"
-                fetchPriority="high"
-              />
-            </div>
+            <Motion.div
+              onPointerMove={tiltPortrait}
+              onPointerLeave={resetPortraitTilt}
+              style={{
+                rotateX: portraitRotateX,
+                rotateY: portraitRotateY,
+                scale: portraitScale,
+                transformPerspective: 900,
+              }}
+            >
+              <div className="portrait-frame">
+                <img
+                  className="portrait"
+                  src={profileImage}
+                  alt="Abhijeet Bhangare"
+                  fetchPriority="high"
+                />
+              </div>
+            </Motion.div>
           </Motion.div>
         </div>
         <a className="scroll-cue" href="#about">
