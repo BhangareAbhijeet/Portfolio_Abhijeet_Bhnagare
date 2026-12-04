@@ -67,7 +67,6 @@ function Navbar() {
     <header className="site-header">
       <nav className="nav-shell" aria-label="Main navigation">
         <a className="brand" href="#home" onClick={closeMenu}>
-          <span className="brand-mark">a<span>.</span></span>
           <span className="brand-name">Abhijeet Bhangare</span>
         </a>
 
