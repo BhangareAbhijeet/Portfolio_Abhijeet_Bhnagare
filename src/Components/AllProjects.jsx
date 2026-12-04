@@ -1,72 +1,56 @@
-import React from "react";
-import { FaArrowLeft, FaExternalLinkAlt } from "react-icons/fa";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects } from "../data/projects";
 
-const AllProjects = () => {
+function AllProjects() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6">
-        
-
-          <div className="mt-12 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold">
-              All
-              <span className="text-cyan-400"> Projects</span>
-            </h1>
-
-            <p className="mt-4 text-gray-400">
-              A complete collection of my recent development work
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="bg-zinc-900 rounded-3xl overflow-hidden border border-white/10 hover:-translate-y-3 transition duration-300"
+    <main className="section-shell all-projects-page">
+      <header className="section-heading">
+        <p className="eyebrow">SELECTED WORK</p>
+        <h1>
+          Projects<span className="text-accent">.</span>
+        </h1>
+        <p className="section-description">
+          A closer look at the applications and engineering problems I’ve been
+          working on.
+        </p>
+      </header>
+      <div className="projects-grid">
+        {projects.map((project) => (
+          <article
+            className={`project-card project-card--${project.kind}`}
+            key={project.number}
+          >
+            <div className="project-card-top">
+              <span className="project-number">{project.number}</span>
+              <a
+                className="project-github"
+                href={project.repository}
+                target="_blank"
+                rel="noreferrer"
               >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-60 object-cover"
-                />
-
-                <div className="p-6">
-                  <h2 className="text-2xl font-semibold">{project.title}</h2>
-
-                  <p className="mt-4 text-gray-400 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mt-5">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="bg-cyan-400/20 text-cyan-400 px-3 py-1 rounded-full text-sm"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 mt-6 px-5 py-3 rounded-xl border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black transition-all duration-300"
-                  >
-                    View Project
-                    <FaExternalLinkAlt className="text-sm" aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+                <FiGithub aria-hidden="true" />
+                <span>GitHub</span>
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+            <div className="project-card-content">
+              <p className="project-subtitle">{project.subtitle}</p>
+              <h2>{project.title}</h2>
+              <p className="project-description">{project.description}</p>
+              <p className="project-details">{project.details}</p>
+              <div className="project-tags">
+                {project.tech.map((technology) => (
+                  <span className="skill-tag" key={technology}>
+                    {technology}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </main>
   );
-};
+}
 
 export default AllProjects;

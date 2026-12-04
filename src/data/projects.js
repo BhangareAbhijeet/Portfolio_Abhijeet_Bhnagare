@@ -1,30 +1,39 @@
-import Project1 from "../assets/Project1.png";
-import Project2 from "../assets/Project2.png";
-import Project3 from "../assets/Project3.png";
-
 export const projects = [
   {
-    title: "E-Commerce Platform",
-    image: Project1,
-    link: "https://eazystore-bfff4.netlify.app/",
+    number: "01",
+    title: "OpinionHub",
+    subtitle: "Community polling platform",
     description:
-      "Full stack shopping application with payment integration and admin dashboard.",
-    tech: ["React", "Spring Boot", "MySQL"],
+      "A full-stack space for creating polls, sharing questions, and seeing community opinion in real time.",
+    details:
+      "Built registration and login, poll creation, voting, and results flows. JWT authentication and Spring Security protect user-specific operations, with Spring Data JPA and MySQL supporting a layered REST API.",
+    tech: ["Java", "Spring Boot", "Spring Security", "JWT", "React", "MySQL"],
+    repository: "https://github.com/BhangareAbhijeet/poll-system",
+    kind: "poll",
   },
   {
-    title: "TOdo List App",
-    image: Project2,
-    link: "https://to-do-list-ea2336.netlify.app/",
+    number: "02",
+    title: "EazyBank",
+    subtitle: "Banking application",
     description:
-      "Productivity platform with authentication and real-time updates.",
-    tech: ["HTML", "CSS", "JavaScript"],
+      "A focused banking backend for account management, designed around clear boundaries and dependable API behavior.",
+    details:
+      "Account endpoints support create, retrieve, update, and delete operations. The application uses controller, service, and repository layers, with DTO mapping, request validation, and centralized exception handling.",
+    tech: ["Java 17", "Spring Boot", "Spring MVC", "JPA", "Hibernate", "H2"],
+    repository: "https://github.com/BhangareAbhijeet/Eazybank_Microservices",
+    kind: "bank",
   },
   {
-    title: "Blockchain Crowdfunding",
-    image: Project3,
-    link: "https://github.com/Bitcoit44/crowd-funding.git",
+    number: "03",
+    title: "Payment Gateway",
+    subtitle: "Razorpay-inspired backend",
     description:
-      "Smart contract based decentralized crowdfunding application.",
-    tech: ["Solidity", "Ethereum", "Next.js"],
+      "A payment platform backend exploring the reliability patterns behind money movement.",
+    details:
+      "Backend modules cover merchants, orders, payments, refunds, settlements, transactions, and webhooks, with transactional processing, idempotency checks, reconciliation, ledger operations, and Kafka-based outbox publishing.",
+    tech: ["Java 21", "Spring Boot", "JPA", "MySQL", "Apache Kafka"],
+    repository:
+      "https://github.com/BhangareAbhijeet/razorpay-clone-from-scratch",
+    kind: "payments",
   },
 ];

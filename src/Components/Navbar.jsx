@@ -1,130 +1,113 @@
-import React, { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion as Motion,
+  useReducedMotion,
+} from "framer-motion";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
-const Navbar = () => {
+const links = [
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#projects" },
+  { label: "Education", href: "#education" },
+];
 
-  const [isOpen, setIsOpen] = useState(false);
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const sections = links
+      .map(({ href }) => document.querySelector(href))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleSection) setActiveSection(`#${visibleSection.target.id}`);
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.2, 0.5] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-
-    <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-white/10">
-
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-        {/* Logo */}
-        <a href="/" className="text-2xl font-bold">
-          <span className="text-cyan-400">Abhijeet</span> Bhangare
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark">a<span>.</span></span>
+          <span className="brand-name">Abhijeet Bhangare</span>
         </a>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-
-          <a
-            href="/#home"
-            className="hover:text-cyan-400 transition"
-          >
-            Home
+        <div className="desktop-nav">
+          {links.map((link) => (
+            <a
+              className={activeSection === link.href ? "nav-link is-active" : "nav-link"}
+              href={link.href}
+              key={link.href}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a className="nav-contact" href="#contact">
+            Let’s talk <FiArrowUpRight aria-hidden="true" />
           </a>
-
-          <a
-            href="/#projects"
-            className="hover:text-cyan-400 transition"
-          >
-            Projects
-          </a>
-
-          <a
-            href="/#about"
-            className="hover:text-cyan-400 transition"
-          >
-            About
-          </a>
-
-          <a
-            href="/#contact"
-            className="hover:text-cyan-400 transition"
-          >
-            Contact
-          </a>
-
         </div>
 
-        {/* Desktop Button */}
-        <button className="hidden md:block border border-cyan-400 text-cyan-400 px-4 py-2 rounded-xl hover:bg-cyan-400 hover:text-black transition">
-
-          Hire Me
-
-        </button>
-
-        {/* Mobile Hamburger */}
         <button
-          className="md:hidden text-2xl"
-          onClick={() => setIsOpen(!isOpen)}
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
         >
-
-          {
-            isOpen ? <FaTimes /> : <FaBars />
-          }
-
+          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
+      </nav>
 
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden bg-black/95 overflow-hidden transition-all duration-300 ${
-          isOpen ? "max-h-96 py-6" : "max-h-0"
-        }`}
-      >
-
-        <div className="flex flex-col items-center gap-6">
-
-          <a
-            href="/#home"
-            className="hover:text-cyan-400 transition"
-            onClick={() => setIsOpen(false)}
+      <AnimatePresence>
+        {menuOpen && (
+          <Motion.div
+            className="mobile-nav"
+            id="mobile-navigation"
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.24 }}
           >
-            Home
-          </a>
-
-          <a
-            href="/#projects"
-            className="hover:text-cyan-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Projects
-          </a>
-
-          <a
-            href="/#about"
-            className="hover:text-cyan-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            About
-          </a>
-
-          <a
-            href="/#contact"
-            className="hover:text-cyan-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Contact
-          </a>
-
-          <button className="border border-cyan-400 text-cyan-400 px-5 py-2 rounded-xl hover:bg-cyan-400 hover:text-black transition">
-
-            Hire Me
-
-          </button>
-
-        </div>
-
-      </div>
-
-    </nav>
-
+            {links.map((link, index) => (
+              <Motion.a
+                href={link.href}
+                key={link.href}
+                onClick={closeMenu}
+                initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: reduceMotion ? 0 : index * 0.035 }}
+              >
+                <span>0{index + 1}</span>
+                {link.label}
+                <FiArrowUpRight aria-hidden="true" />
+              </Motion.a>
+            ))}
+            <a className="mobile-contact" href="#contact" onClick={closeMenu}>
+              Get in touch <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </Motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
-
-};
+}
 
 export default Navbar;
