@@ -228,9 +228,9 @@ img {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(54px, 7.6vw, 102px);
-  font-weight: 600;
-  letter-spacing: -0.085em;
+  font-size: clamp(58px, 7.8vw, 106px);
+  font-weight: 700;
+  letter-spacing: -0.075em;
   line-height: 0.9;
 }
 
@@ -1057,7 +1057,7 @@ img {
   }
 
   .hero h1 {
-    font-size: clamp(52px, 7.4vw, 76px);
+    font-size: clamp(56px, 7.6vw, 80px);
   }
 
   .hero-art {
@@ -1184,7 +1184,7 @@ img {
   }
 
   .hero h1 {
-    font-size: clamp(56px, 12.5vw, 87px);
+    font-size: clamp(58px, 13vw, 90px);
   }
 
   .hero-statement {
@@ -1371,7 +1371,7 @@ img {
   }
 
   .hero h1 {
-    font-size: 13vw;
+    font-size: 14vw;
   }
 
   .hero-actions {
@@ -1433,7 +1433,7 @@ img {
   }
 
   .hero h1 {
-    font-size: clamp(54px, 6.2vw, 86px);
+    font-size: clamp(60px, 6.8vw, 90px);
   }
 
   .hero-statement {
