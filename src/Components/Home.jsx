@@ -15,6 +15,7 @@ import {
   FiMail,
   FiPhone,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import profileImage from "../assets/abhi.webp";
 import { projects } from "../data/projects";
 
@@ -549,6 +550,11 @@ function Home() {
                 setActiveProject={setActiveProject}
               />
             ))}
+          </div>
+          <div className="projects-more">
+            <Link className="button button-secondary" to="/allproject">
+              More projects <FiArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

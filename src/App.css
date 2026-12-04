@@ -722,6 +722,12 @@ img {
   gap: 20px;
 }
 
+.projects-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
 .project-card {
   min-width: 0;
   overflow: hidden;
@@ -1029,6 +1035,15 @@ img {
 
 .all-projects-page .section-heading {
   margin-bottom: 44px;
+}
+
+.all-projects-page .project-card {
+  display: block;
+}
+
+.all-projects-page .more-projects-heading {
+  margin-top: 76px;
+  margin-bottom: 32px;
 }
 
 @media (min-width: 1440px) {

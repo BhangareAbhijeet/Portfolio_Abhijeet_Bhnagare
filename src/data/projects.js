@@ -43,3 +43,51 @@ export const projects = [
     kind: "payments",
   },
 ];
+
+export const moreProjects = [
+  {
+    number: "04",
+    title: "AI Interview Website",
+    subtitle: "Full-stack interview practice platform",
+    description:
+      "An interview-practice application built with a React client and a Java backend.",
+    details:
+      "The repository combines a Vite-powered React frontend with a Maven-based Java backend, using Spring Boot and MySQL for its full-stack foundation.",
+    tech: ["React", "Java", "Spring Boot", "MySQL"],
+    repository: "https://github.com/BhangareAbhijeet/ai_interview_website",
+    kind: "interview",
+  },
+  {
+    number: "05",
+    title: "Savers",
+    subtitle: "Decentralized crowdfunding platform",
+    description:
+      "A blockchain-based fundraising platform for creating campaigns, contributing funds, and tracking transactions transparently.",
+    details:
+      "Ethereum smart contracts support campaign funding and transaction tracking, with IPFS integration for decentralized storage and a responsive web client.",
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Solidity",
+      "Hardhat",
+      "Ethers.js",
+      "Ethereum",
+      "IPFS",
+    ],
+    repository: "https://github.com/BhangareAbhijeet/crowd-funding",
+    kind: "crowdfunding",
+  },
+  {
+    number: "06",
+    title: "Invoice Management API",
+    subtitle: "Invoice and document processing backend",
+    description:
+      "A REST API for managing invoices and documents, with OCR-assisted extraction from PDF and image uploads.",
+    details:
+      "Supports invoice CRUD, document uploads, text extraction from searchable PDFs, OCR for scanned PDFs and images, and saving extracted invoice fields.",
+    tech: ["Node.js", "Express", "MySQL", "Multer", "Tesseract.js", "PDF.js"],
+    repository: "https://github.com/BhangareAbhijeet/invoice-management-api",
+    kind: "invoice",
+  },
+];
