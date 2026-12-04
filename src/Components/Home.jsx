@@ -221,6 +221,11 @@ function Home() {
     stiffness: 120,
     damping: 22,
   });
+  const portraitPointerOffset = useMotionValue(0);
+  const portraitOffsetX = useSpring(portraitPointerOffset, {
+    stiffness: 100,
+    damping: 20,
+  });
   const portraitScale = useSpring(1, { stiffness: 120, damping: 22 });
 
   const tiltPortrait = (event) => {
@@ -231,12 +236,14 @@ function Home() {
 
     portraitPointerX.set((pointerY - 0.5) * -6);
     portraitPointerY.set((pointerX - 0.5) * 6);
-    portraitScale.set(1.025);
+    portraitPointerOffset.set((pointerX - 0.5) * 10);
+    portraitScale.set(1.035);
   };
 
   const resetPortraitTilt = () => {
     portraitPointerX.set(0);
     portraitPointerY.set(0);
+    portraitPointerOffset.set(0);
     portraitScale.set(1);
   };
 
@@ -344,23 +351,35 @@ function Home() {
             transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Motion.div
-              onPointerMove={tiltPortrait}
-              onPointerLeave={resetPortraitTilt}
-              style={{
-                rotateX: portraitRotateX,
-                rotateY: portraitRotateY,
-                scale: portraitScale,
-                transformPerspective: 900,
-              }}
+              className="portrait-float"
+              animate={{ x: reduceMotion ? 0 : [0, 5, 0, -5, 0] }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 7, ease: "easeInOut", repeat: Infinity }
+              }
             >
-              <div className="portrait-frame">
-                <img
-                  className="portrait"
-                  src={profileImage}
-                  alt="Abhijeet Bhangare"
-                  fetchPriority="high"
-                />
-              </div>
+              <Motion.div
+                className="portrait-pointer"
+                onPointerMove={tiltPortrait}
+                onPointerLeave={resetPortraitTilt}
+                style={{
+                  x: portraitOffsetX,
+                  rotateX: portraitRotateX,
+                  rotateY: portraitRotateY,
+                  scale: portraitScale,
+                  transformPerspective: 900,
+                }}
+              >
+                <div className="portrait-frame">
+                  <img
+                    className="portrait"
+                    src={profileImage}
+                    alt="Abhijeet Bhangare"
+                    fetchPriority="high"
+                  />
+                </div>
+              </Motion.div>
             </Motion.div>
           </Motion.div>
         </div>

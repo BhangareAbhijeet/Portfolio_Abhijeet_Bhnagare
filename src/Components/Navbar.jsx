@@ -21,7 +21,20 @@ function Navbar() {
 
   useEffect(() => {
     const initialHash = window.location.hash;
-    if (initialHash) {
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+
+    if (navigationType === "reload") {
+      if (initialHash) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}`
+        );
+      }
+      window.setTimeout(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }, 100);
+    } else if (initialHash) {
       requestAnimationFrame(() => {
         document
           .getElementById(initialHash.slice(1))

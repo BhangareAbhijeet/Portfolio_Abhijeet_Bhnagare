@@ -382,7 +382,7 @@ img {
 
 .portrait-frame {
   position: relative;
-  width: min(295px, 75%);
+  width: min(310px, 78%);
   margin-inline: auto;
   aspect-ratio: 1;
   overflow: hidden;
@@ -1131,7 +1131,7 @@ img {
   }
 
   .portrait-frame {
-    width: min(260px, 77%);
+    width: min(275px, 80%);
     transform: none;
   }
 
@@ -1272,7 +1272,7 @@ img {
   }
 
   .portrait-frame {
-    width: min(235px, 68vw);
+    width: min(245px, 72vw);
     transform: none;
   }
 
@@ -1420,7 +1420,9 @@ img {
   .footer-inner {
     min-height: 95px;
     grid-template-columns: 40px 1fr auto;
+    align-items: start;
     gap: 10px;
+    padding-top: 16px;
   }
 
   .footer-inner > p {
@@ -1480,7 +1482,7 @@ img {
   }
 
   .portrait-frame {
-    width: min(215px, 68vw);
+    width: min(225px, 68vw);
   }
 
   .project-card {
@@ -1544,7 +1546,7 @@ img {
   }
 
   .portrait-frame {
-    width: min(270px, 75%);
+    width: min(280px, 78%);
     transform: none;
   }
 
@@ -1554,6 +1556,11 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portrait-float,
+  .portrait-pointer {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
