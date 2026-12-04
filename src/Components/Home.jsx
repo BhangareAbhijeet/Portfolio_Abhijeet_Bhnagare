@@ -153,17 +153,12 @@ function ProjectCard({ project, index, activeProject, setActiveProject }) {
           </a>
         </div>
         <div className="project-visual" aria-hidden="true">
-          <div className="project-visual-orbit orbit-one" />
-          <div className="project-visual-orbit orbit-two" />
-          <div className="project-visual-core">
-            <span>{project.kind === "payments" ? "₹" : project.kind === "bank" ? "01" : "?"}</span>
-          </div>
-          <span className="visual-label visual-label--left">
-            {project.kind === "poll" ? "community" : project.kind === "bank" ? "accounts" : "payments"}
-          </span>
-          <span className="visual-label visual-label--right">
-            {project.kind === "poll" ? "opinions" : project.kind === "bank" ? "services" : "events"}
-          </span>
+          <img
+            src={project.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="project-card-content">
           <p className="project-subtitle">{project.subtitle}</p>

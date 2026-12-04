@@ -9,6 +9,8 @@ export const projects = [
       "Built registration and login, poll creation, voting, and results flows. JWT authentication and Spring Security protect user-specific operations, with Spring Data JPA and MySQL supporting a layered REST API.",
     tech: ["Java", "Spring Boot", "Spring Security", "JWT", "React", "MySQL"],
     repository: "https://github.com/BhangareAbhijeet/poll-system",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75",
     kind: "poll",
   },
   {
@@ -21,6 +23,8 @@ export const projects = [
       "Account endpoints support create, retrieve, update, and delete operations. The application uses controller, service, and repository layers, with DTO mapping, request validation, and centralized exception handling.",
     tech: ["Java 17", "Spring Boot", "Spring MVC", "JPA", "Hibernate", "H2"],
     repository: "https://github.com/BhangareAbhijeet/Eazybank_Microservices",
+    image:
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=900&q=75",
     kind: "bank",
   },
   {
@@ -34,6 +38,8 @@ export const projects = [
     tech: ["Java 21", "Spring Boot", "JPA", "MySQL", "Apache Kafka"],
     repository:
       "https://github.com/BhangareAbhijeet/razorpay-clone-from-scratch",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75",
     kind: "payments",
   },
 ];
