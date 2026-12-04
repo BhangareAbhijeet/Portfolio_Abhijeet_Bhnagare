@@ -383,6 +383,7 @@ img {
 .portrait-frame {
   position: relative;
   width: min(295px, 75%);
+  margin-inline: auto;
   aspect-ratio: 1;
   overflow: hidden;
   border: 8px solid white;
