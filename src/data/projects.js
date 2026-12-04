@@ -1,4 +1,5 @@
 import paymentGatewayDashboard from "../assets/payment-gateway-dashboard.png";
+import opinionHubDashboard from "../assets/opinionhub-dashboard.png";
 
 export const projects = [
   {
@@ -11,8 +12,7 @@ export const projects = [
       "Built registration and login, poll creation, voting, and results flows. JWT authentication and Spring Security protect user-specific operations, with Spring Data JPA and MySQL supporting a layered REST API.",
     tech: ["Java", "Spring Boot", "Spring Security", "JWT", "React", "MySQL"],
     repository: "https://github.com/BhangareAbhijeet/poll-system",
-    image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75",
+    image: opinionHubDashboard,
     kind: "poll",
   },
   {
