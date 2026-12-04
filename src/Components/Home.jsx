@@ -315,7 +315,6 @@ function Home() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="hero-art-grid" aria-hidden="true" />
             <div className="portrait-frame">
               <img
                 className="portrait"
@@ -323,10 +322,6 @@ function Home() {
                 alt="Abhijeet Bhangare"
                 fetchPriority="high"
               />
-            </div>
-            <div className="hero-index">
-              <span>01</span>
-              <span>BUILDING WITH PURPOSE</span>
             </div>
           </Motion.div>
         </div>
