@@ -1,3 +1,5 @@
+import paymentGatewayDashboard from "../assets/payment-gateway-dashboard.png";
+
 export const projects = [
   {
     number: "01",
@@ -38,8 +40,7 @@ export const projects = [
     tech: ["Java 21", "Spring Boot", "JPA", "MySQL", "Apache Kafka"],
     repository:
       "https://github.com/BhangareAbhijeet/razorpay-clone-from-scratch",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75",
+    image: paymentGatewayDashboard,
     kind: "payments",
   },
 ];

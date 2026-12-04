@@ -22,6 +22,16 @@ function ProjectGrid({ items }) {
               <FiArrowUpRight aria-hidden="true" />
             </a>
           </div>
+          {project.image && (
+            <div className="project-visual">
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
           <div className="project-card-content">
             <p className="project-subtitle">{project.subtitle}</p>
             <h3>{project.title}</h3>
